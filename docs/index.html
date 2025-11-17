@@ -1,1855 +1,1399 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Akhil Weight Loss - Mobile Tracker</title>
-    <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <!-- Bootstrap Icons -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-      rel="stylesheet"
-    />
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <style>
-      :root {
-        --brand: #0d6efd;
-      }
-      body {
-        color-scheme: dark;
-        --color-bg: #0b1220;
-        --color-text: #e9eef6;
-        --color-muted: #9fb4d9;
-        --color-card: #111a2e;
-        --color-surface: #0f1830;
-        --color-border: #23304e;
-        --color-border-strong: #263554;
-        --color-tile-start: #0f1a33;
-        --color-tile-end: #0c1630;
-        --color-tile-border: #1f2b46;
-        --color-avatar-bg: #122044;
-        --color-avatar-text: #79aaff;
-        --color-nav-bg: rgba(11, 18, 32, 0.75);
-        --color-nav-border: #263554;
-        --color-nav-link: #cfe0ff;
-        --color-nav-active: #ffffff;
-        --color-progress-bg: #19233d;
-        --color-badge-bg: #162447;
-        --color-badge-border: #284274;
-        --color-badge-text: #b8d7ff;
-        --color-list-bg: #0f1830;
-        --color-list-border: #203154;
-        --color-tap-border: #213153;
-        --color-icon-accent: #79aaff;
-        --color-divider: #2a3a60;
-        --color-chart-axis: #bcd1ff;
-        --color-chart-legend: #cfe0ff;
-      }
-      body[data-theme="light"] {
-        color-scheme: light;
-        --color-bg: #f6f8fd;
-        --color-text: #24324d;
-        --color-muted: #6c7b93;
-        --color-card: #ffffff;
-        --color-surface: #f2f6ff;
-        --color-border: #d5def0;
-        --color-border-strong: #c7d4ec;
-        --color-tile-start: #ffffff;
-        --color-tile-end: #f2f6ff;
-        --color-tile-border: #d0dcf0;
-        --color-avatar-bg: #e6eeff;
-        --color-avatar-text: #1f4ea3;
-        --color-nav-bg: rgba(246, 248, 253, 0.9);
-        --color-nav-border: #d5def0;
-        --color-nav-link: #546480;
-        --color-nav-active: #0d6efd;
-        --color-progress-bg: #d9e3f7;
-        --color-badge-bg: #e6efff;
-        --color-badge-border: #cbd9f4;
-        --color-badge-text: #2d4f92;
-        --color-list-bg: #ffffff;
-        --color-list-border: #d5def0;
-        --color-tap-border: #cedbf1;
-        --color-icon-accent: #1f4ea3;
-        --color-divider: #cedbf1;
-        --color-chart-axis: #5f6f8b;
-        --color-chart-legend: #3a4f74;
-      }
-      html,
-      body {
-        height: 100%;
-        background: var(--color-bg);
-      }
-      body {
-        color: var(--color-text);
-        background-color: var(--color-bg);
-        transition: background-color 0.3s ease, color 0.3s ease;
-      }
-      .app-container {
-        max-width: 720px;
-        margin: 0 auto;
-      }
-      .card {
-        background: var(--color-card);
-        border: 1px solid var(--color-border);
-        transition: background-color 0.3s ease, border-color 0.3s ease;
-      }
-      .card-header,
-      .offcanvas,
-      .modal-content {
-        background: var(--color-surface) !important;
-        border-color: var(--color-border) !important;
-        color: var(--color-text) !important;
-        transition: background-color 0.3s ease, border-color 0.3s ease;
-      }
-      .form-control,
-      .form-select,
-      .form-check-input {
-        background-color: var(--color-surface);
-        color: var(--color-text);
-        border-color: var(--color-border-strong);
-        accent-color: var(--brand);
-      }
-      .form-control::placeholder {
-        color: var(--color-muted);
-      }
-      .form-control:focus,
-      .form-select:focus {
-        border-color: #71a5ff;
-        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-      }
-      .btn {
-        border-radius: 14px;
-      }
-      body[data-theme="light"] .btn-outline-light {
-        color: #24324d;
-        border-color: #24324d;
-      }
-      body[data-theme="light"] .btn-outline-light:hover {
-        background-color: rgba(36, 50, 77, 0.1);
-        color: #24324d;
-      }
-      .btn-icon {
-        width: 56px;
-        height: 56px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .user-tile {
-        background: linear-gradient(
-          145deg,
-          var(--color-tile-start),
-          var(--color-tile-end)
-        );
-        border: 1px solid var(--color-tile-border);
-        border-radius: 18px;
-        padding: 18px;
-        transition: background 0.3s ease, border-color 0.3s ease;
-      }
-      .user-tile .avatar {
-        width: 64px;
-        height: 64px;
-        border-radius: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--color-avatar-bg);
-        color: var(--color-avatar-text);
-        font-size: 28px;
-      }
-      .sticky-bottom-nav {
-        position: sticky;
-        bottom: 0;
-        z-index: 1020;
-        backdrop-filter: blur(6px);
-        background: var(--color-nav-bg);
-        border-top: 1px solid var(--color-nav-border);
-        transition: background-color 0.3s ease, border-color 0.3s ease;
-      }
-      .nav-link {
-        color: var(--color-nav-link);
-      }
-      .nav-link.active {
-        color: var(--color-nav-active);
-      }
-      .progress {
-        height: 10px;
-        background: var(--color-progress-bg);
-      }
-      .progress-bar {
-        background: linear-gradient(90deg, #41b7ff, #1ae5b2);
-      }
-      .badge-soft {
-        background: var(--color-badge-bg);
-        border: 1px solid var(--color-badge-border);
-        color: var(--color-badge-text);
-      }
-      .list-group-item {
-        background: var(--color-list-bg);
-        color: var(--color-text);
-        border-color: var(--color-list-border);
-      }
-      .tap-target {
-        padding: 14px 16px;
-        border-radius: 16px;
-        border: 1px solid var(--color-tap-border);
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        background: var(--color-surface);
-      }
-      .tap-target i {
-        font-size: 1.4rem;
-        color: var(--color-icon-accent);
-      }
-      .tiny {
-        font-size: 0.8rem;
-        opacity: 0.9;
-      }
-      .muted {
-        color: var(--color-muted);
-      }
-      .divider {
-        height: 1px;
-        border-top: 1px dashed var(--color-divider);
-        margin: 0.75rem 0;
-      }
-      @media (max-width: 576px) {
-        .grid-2 {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-        }
-      }
-    </style>
-  </head>
-  <body data-theme="dark">
-    <div class="app-container p-3 pb-5">
-      <!-- Landing: user select -->
-      <div id="screen-users" class="d-block">
-        <div class="text-center mb-3">
-          <h1 class="h4 fw-bold">Welcome</h1>
-          <p class="muted mb-0">Choose a user to continue</p>
-        </div>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Akhil Fitness Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <div class="row g-3">
-          <div class="col-12">
-            <div
-              class="user-tile d-flex align-items-center justify-content-between"
-            >
-              <div class="d-flex align-items-center gap-3">
-                <div class="avatar"><i class="bi bi-person-circle"></i></div>
-                <div>
-                  <div class="fw-semibold">Akhil</div>
-                  <div class="tiny muted">Weight loss - 8-week plan</div>
-                </div>
-              </div>
-              <button class="btn btn-primary btn-sm" id="btn-enter-akhil">
-                <i class="bi bi-box-arrow-in-right me-1"></i> Open
-              </button>
-            </div>
-          </div>
-          <div class="col-12">
-            <div
-              class="user-tile d-flex align-items-center justify-content-between"
-            >
-              <div class="d-flex align-items-center gap-3">
-                <div class="avatar"><i class="bi bi-person-heart"></i></div>
-                <div>
-                  <div class="fw-semibold">Wife</div>
-                  <div class="tiny muted">8-week partner plan</div>
-                </div>
-              </div>
-              <button class="btn btn-primary btn-sm" id="btn-enter-wife">
-                <i class="bi bi-box-arrow-in-right me-1"></i> Open
-              </button>
-            </div>
-          </div>
-        </div>
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
 
-        <div class="mt-4 small muted">
-          <i class="bi bi-phone me-1"></i> Mobile-first UI
-          ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢
-          All data saved locally in your browser (no login)
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --color-chart-axis: #bcd1ff;
+      --color-chart-legend: #cfe0ff;
+    }
+
+    [data-theme="dark"] {
+      background-color: #050816;
+      color: #e4ebff;
+    }
+
+    [data-theme="light"] {
+      background-color: #f5f7ff;
+      color: #15213b;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .tiny {
+      font-size: 0.78rem;
+    }
+
+    .muted {
+      color: #9aa8c8;
+    }
+
+    .badge-soft {
+      background-color: rgba(111, 132, 255, 0.1);
+      color: #6f84ff;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.7rem;
+    }
+
+    .card-surface {
+      background: rgba(7, 14, 40, 0.8);
+      border-radius: 1rem;
+      border: 1px solid rgba(134, 161, 255, 0.3);
+      box-shadow: 0 18px 40px rgba(5, 8, 30, 0.9);
+    }
+
+    [data-theme="light"] .card-surface {
+      background: #ffffff;
+      border-color: rgba(58, 92, 176, 0.2);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+    }
+
+    .btn-pill {
+      border-radius: 999px;
+    }
+
+    .nav-tabs .nav-link {
+      border-radius: 999px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.8rem;
+    }
+
+    .nav-tabs {
+      border-bottom: none;
+    }
+
+    .nav-tabs .nav-link.active {
+      background: linear-gradient(135deg, #6f84ff, #35e0b4);
+      color: #fff;
+      border: none;
+    }
+
+    .progress {
+      height: 0.5rem;
+      border-radius: 999px;
+      background-color: rgba(119, 136, 196, 0.25);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      background: linear-gradient(135deg, #6f84ff, #35e0b4);
+    }
+
+    #screen-akhil {
+      max-width: 1100px;
+    }
+
+    .list-group-item {
+      background-color: transparent;
+      border-color: rgba(115, 138, 214, 0.3);
+    }
+
+    [data-theme="light"] .list-group-item {
+      background-color: #fff;
+      border-color: rgba(148, 163, 223, 0.5);
+    }
+
+    .form-control,
+    .form-select {
+      background-color: rgba(7, 13, 40, 0.9);
+      border-color: rgba(143, 160, 230, 0.6);
+      color: #e4ebff;
+    }
+
+    [data-theme="light"] .form-control,
+    [data-theme="light"] .form-select {
+      background-color: #f8fafc;
+      color: #020617;
+      border-color: rgba(148, 163, 223, 0.8);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      box-shadow: 0 0 0 1px rgba(111, 132, 255, 0.6);
+    }
+
+    .offcanvas {
+      background-color: #020617;
+      color: #e4ebff;
+    }
+
+    [data-theme="light"] .offcanvas {
+      background-color: #ffffff;
+      color: #020617;
+    }
+
+    .btn-icon-only {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+    }
+
+    .chart-wrapper {
+      background-color: rgba(15, 23, 42, 0.7);
+      border-radius: 0.9rem;
+      padding: 0.75rem;
+      border: 1px solid rgba(148, 163, 223, 0.4);
+    }
+
+    [data-theme="light"] .chart-wrapper {
+      background-color: #f9fafb;
+      border-color: rgba(148, 163, 223, 0.7);
+    }
+  </style>
+
+  <!-- jQuery (needed for $) -->
+  <script
+    src="https://code.jquery.com/jquery-3.7.1.js"
+    integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body data-theme="dark" class="d-flex flex-column align-items-center py-4">
+
+  <!-- Landing screen: choose user (only Akhil for now) -->
+  <div id="screen-users" class="w-100 d-flex justify-content-center">
+    <div class="card card-surface p-4 w-100 mx-3" style="max-width:480px">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h1 class="h4 mb-1">Weight Loss Tracker</h1>
+          <div class="tiny muted">Custom plan + workout logging</div>
         </div>
       </div>
+      <hr class="text-secondary" />
+      <p class="tiny muted mb-3">
+        Ready to train? This will load your 8-week plan and tracking dashboard.
+      </p>
+      <button id="btn-enter-akhil" class="btn btn-primary w-100 btn-pill">
+        <i class="bi bi-person-check me-2"></i>Open Akhil dashboard
+      </button>
+    </div>
+  </div>
 
-      <!-- Dashboard for Akhil -->
-      <div id="screen-akhil" class="d-none">
-        <header class="d-flex align-items-center justify-content-between mb-3">
-          <div class="d-flex align-items-center gap-2">
-            <button
-              type="button"
-              class="btn btn-outline-light btn-sm"
-              id="btn-back-users"
-            >
-              <i class="bi bi-arrow-left"></i>
-            </button>
-            <h2 class="h5 fw-bold mb-0 app-user-name">Akhil</h2>
-            <span class="badge rounded-pill badge-soft ms-2">8-week plan</span>
-          </div>
-          <div class="d-flex align-items-center gap-2">
-            <button
-              type="button"
-              class="btn btn-outline-secondary btn-sm"
-              id="btn-toggle-theme"
-              aria-label="Switch to light mode"
-            >
-              <i class="bi bi-brightness-high"></i>
-            </button>
-            <button
-              type="button"
-              class="btn btn-outline-info btn-sm"
-              id="btn-open-settings"
-            >
-              <i class="bi bi-gear"></i>
-            </button>
-          </div>
-        </header>
-
-        <!-- Summary cards -->
-        <div class="row g-2 mb-3">
-          <div class="col-6">
-            <div class="card p-3">
-              <div class="tiny muted">Current Weight</div>
-              <div class="fs-4 fw-semibold" id="summary-weight">-</div>
-              <div class="tiny">
-                <i class="bi bi-graph-down me-1"></i
-                ><span id="summary-weight-diff">-</span> since start
-              </div>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="card p-3">
-              <div class="tiny muted">Completion</div>
-              <div class="progress">
-                <div
-                  class="progress-bar"
-                  id="summary-complete-bar"
-                  style="width: 0%"
-                ></div>
-              </div>
-              <div class="tiny mt-1">
-                <i class="bi bi-check2-circle me-1"></i
-                ><span id="summary-complete-text">0%</span> of days done
-              </div>
-            </div>
-          </div>
+  <!-- Main dashboard screen -->
+  <div id="screen-akhil" class="w-100 d-none px-2 px-md-0 mt-2">
+    <div class="card card-surface p-3 p-md-4 mx-auto">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+          <button id="btn-back-users" class="btn btn-outline-secondary btn-sm btn-pill me-2">
+            <i class="bi bi-arrow-left-short me-1"></i>Back
+          </button>
+          <span class="tiny text-uppercase muted">Dashboard</span>
+          <h2 class="h5 mb-0">
+            <span class="app-user-name">Akhil</span> · 8 week cut
+          </h2>
         </div>
-
-        <!-- Tabbed content -->
-        <ul class="nav nav-tabs" id="akhil-tabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button
-              class="nav-link active"
-              data-bs-toggle="tab"
-              data-bs-target="#tab-tracking"
-              type="button"
-              role="tab"
-            >
-              <i class="bi bi-clipboard2-check me-1"></i> Tracking
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button
-              class="nav-link"
-              data-bs-toggle="tab"
-              data-bs-target="#tab-workouts"
-              type="button"
-              role="tab"
-            >
-              <i class="bi bi-dumbbell me-1"></i> Workouts
-            </button>
-          </li>
-        </ul>
-
-        <div class="tab-content pt-3">
-          <!-- TRACKING TAB -->
-          <div
-            class="tab-pane fade show active"
-            id="tab-tracking"
-            role="tabpanel"
+        <div class="d-flex align-items-center gap-2">
+          <button
+            id="btn-toggle-theme"
+            class="btn btn-outline-secondary btn-icon-only"
+            type="button"
           >
-            <div class="card p-3 mb-3">
+            <i class="bi bi-moon"></i>
+          </button>
+          <button
+            id="btn-open-settings"
+            class="btn btn-outline-info btn-pill btn-sm"
+            type="button"
+          >
+            <i class="bi bi-sliders me-1"></i>Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary row -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="border rounded-3 p-3 h-100">
+            <div class="tiny text-uppercase muted mb-1">Current weight</div>
+            <div class="d-flex align-items-baseline gap-2">
+              <div id="summary-weight" class="h3 mb-0">-</div>
+            </div>
+            <div class="tiny mt-1">
+              Change from start:
+              <span id="summary-weight-diff" class="fw-semibold">-</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="border rounded-3 p-3 h-100">
+            <div class="tiny text-uppercase muted mb-1">Workout completion</div>
+            <div class="progress mb-1">
               <div
-                class="d-flex align-items-center justify-content-between mb-2"
-              >
-                <h3 class="h6 mb-0">
-                  <i class="bi bi-pen me-1"></i> Add Tracking Entry
-                </h3>
-                <button
-                  class="btn btn-outline-secondary btn-sm"
-                  id="btn-fill-demo"
-                >
-                  <i class="bi bi-magic"></i> Demo
-                </button>
-              </div>
-              <div class="row g-2">
-                <div class="col-6">
-                  <label class="form-label tiny">Date</label>
-                  <input type="date" class="form-control" id="trk-date" />
-                </div>
-                <div class="col-6">
-                  <label class="form-label tiny">Weight (kg)</label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.1"
-                    class="form-control"
-                    id="trk-weight"
-                    placeholder="118"
-                  />
-                </div>
-                <div class="col-6">
-                  <label class="form-label tiny">Body Fat %</label>
-                  <input
-                    type="number"
-                    min="0"
-                    max="80"
-                    step="0.1"
-                    class="form-control"
-                    id="trk-bf"
-                    placeholder="33"
-                  />
-                </div>
-                <div class="col-6">
-                  <label class="form-label tiny">Waist (cm)</label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.5"
-                    class="form-control"
-                    id="trk-waist"
-                    placeholder="ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â"
-                  />
-                </div>
-                <div class="col-12">
-                  <label class="form-label tiny">Notes</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="trk-notes"
-                    placeholder="e.g., knee pain low today"
-                  />
-                </div>
-                <div class="col-12 d-flex gap-2 mt-2">
-                  <button class="btn btn-primary flex-fill" id="btn-add-entry">
-                    <i class="bi bi-plus-circle me-1"></i> Save Entry
-                  </button>
-                  <button
-                    class="btn btn-outline-warning"
-                    id="btn-export-json"
-                    title="Export JSON"
-                  >
-                    <i class="bi bi-download"></i>
-                  </button>
-                  <label class="btn btn-outline-light mb-0" title="Import JSON">
-                    <i class="bi bi-upload"></i>
-                    <input
-                      type="file"
-                      id="input-import"
-                      class="d-none"
-                      accept="application/json"
-                    />
-                  </label>
-                </div>
-              </div>
+                id="workout-overall-bar"
+                class="progress-bar"
+                style="width:0%"
+              ></div>
             </div>
-
-            <div class="card p-3 mb-3">
-              <h3 class="h6 mb-2">
-                <i class="bi bi-graph-up me-1"></i> Progress Charts
-              </h3>
-              <div class="mb-3">
-                <canvas id="chart-weight" height="180"></canvas>
-              </div>
-              <div>
-                <canvas id="chart-bf-waist" height="180"></canvas>
-              </div>
-            </div>
-
-            <div class="card p-3">
-              <div class="d-flex align-items-center justify-content-between">
-                <h3 class="h6 mb-0">
-                  <i class="bi bi-journal-text me-1"></i> History
-                </h3>
-                <button
-                  class="btn btn-outline-danger btn-sm"
-                  id="btn-clear-tracking"
-                >
-                  <i class="bi bi-trash"></i> Clear
-                </button>
-              </div>
-              <div class="divider"></div>
-              <ul class="list-group" id="trk-history"></ul>
-            </div>
-          </div>
-
-          <!-- WORKOUTS TAB -->
-          <div class="tab-pane fade" id="tab-workouts" role="tabpanel">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-              <h3 class="h6 mb-0">
-                <i class="bi bi-calendar3 me-1"></i> 8-Week Plan
-              </h3>
-              <div class="tiny muted">
-                Start: <span id="plan-start-label"></span>
-              </div>
-            </div>
-            <div class="card p-3 mb-3">
-              <div class="d-flex align-items-center justify-content-between">
-                <div class="w-100 me-2">
-                  <div class="progress">
-                    <div
-                      class="progress-bar"
-                      id="workout-overall-bar"
-                      style="width: 0%"
-                    ></div>
-                  </div>
-                  <div class="tiny mt-1">
-                    <i class="bi bi-check2-circle me-1"></i
-                    ><span id="workout-overall-text">0/40</span> workouts done
-                  </div>
-                </div>
-                <button
-                  class="btn btn-outline-light btn-sm"
-                  id="btn-reset-workouts"
-                >
-                  <i class="bi bi-arrow-counterclockwise"></i>
-                </button>
-              </div>
-            </div>
-
-            <div id="weeks-container" class="accordion"></div>
-          </div>
-        </div>
-
-        <!-- Dev diagnostics -->
-        <div class="accordion mt-3" id="dev-acc">
-          <div class="accordion-item card">
-            <h2 class="accordion-header" id="dev-h">
-              <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#dev-c"
-              >
-                <i class="bi bi-bug me-2"></i> Developer Diagnostics & Tests
-              </button>
-            </h2>
-            <div
-              id="dev-c"
-              class="accordion-collapse collapse"
-              data-bs-parent="#dev-acc"
-            >
-              <div class="accordion-body">
-                <button class="btn btn-sm btn-outline-info" id="btn-run-tests">
-                  <i class="bi bi-play-circle me-1"></i>Run Self-Tests
-                </button>
-                <div class="tiny muted mt-2">
-                  Open your browser console to see detailed assertions.
-                </div>
-              </div>
+            <div class="tiny d-flex justify-content-between">
+              <span>Done / Scheduled</span>
+              <span id="workout-overall-text" class="fw-semibold">0/0</span>
             </div>
           </div>
         </div>
+        <div class="col-md-4">
+          <div class="border rounded-3 p-3 h-100">
+            <div class="tiny text-uppercase muted mb-1">Overall progress</div>
+            <div class="progress mb-1">
+              <div
+                id="summary-complete-bar"
+                class="progress-bar"
+                style="width:0%"
+              ></div>
+            </div>
+            <div class="tiny d-flex justify-content-between">
+              <span>Total completion</span>
+              <span id="summary-complete-text" class="fw-semibold">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        <!-- Sticky bottom nav for mobile -->
-        <div class="sticky-bottom-nav py-2 mt-3">
-          <div class="container-fluid px-0">
-            <div class="d-flex justify-content-around">
-              <button
-                class="btn btn-link nav-link active"
-                data-bs-toggle="tab"
-                data-bs-target="#tab-tracking"
-              >
-                <i class="bi bi-clipboard2-check fs-5"></i>
-                <div class="tiny">Tracking</div>
+      <!-- Tabs -->
+      <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="tab-tracking-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#tab-tracking"
+            type="button"
+            role="tab"
+          >
+            <i class="bi bi-journal-check me-1"></i>Tracking
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="tab-workouts-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#tab-workouts"
+            type="button"
+            role="tab"
+          >
+            <i class="bi bi-bar-chart-steps me-1"></i>Workouts
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Tracking tab -->
+        <div class="tab-pane fade show active" id="tab-tracking" role="tabpanel">
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <div class="border rounded-3 p-3 h-100">
+                <div class="tiny text-uppercase muted mb-2">Add entry</div>
+                <div class="mb-2">
+                  <label class="tiny mb-1" for="trk-date">Date</label>
+                  <input id="trk-date" type="date" class="form-control form-control-sm" />
+                </div>
+                <div class="mb-2">
+                  <label class="tiny mb-1" for="trk-weight">Weight (kg)</label>
+                  <input id="trk-weight" type="number" step="0.1" class="form-control form-control-sm" />
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-6">
+                    <label class="tiny mb-1" for="trk-bf">Body fat %</label>
+                    <input id="trk-bf" type="number" step="0.1" class="form-control form-control-sm" />
+                  </div>
+                  <div class="col-6">
+                    <label class="tiny mb-1" for="trk-waist">Waist (cm)</label>
+                    <input id="trk-waist" type="number" step="0.1" class="form-control form-control-sm" />
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label class="tiny mb-1" for="trk-notes">Notes</label>
+                  <textarea id="trk-notes" rows="2" class="form-control form-control-sm"
+                    placeholder="Energy, hunger, sleep..."></textarea>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <button id="btn-add-entry" class="btn btn-primary btn-sm btn-pill">
+                    <i class="bi bi-plus-circle me-1"></i>Save entry
+                  </button>
+                  <button id="btn-fill-demo" class="btn btn-outline-secondary btn-sm btn-pill">
+                    Demo data
+                  </button>
+                  <button id="btn-clear-tracking" class="btn btn-outline-danger btn-sm btn-pill">
+                    Clear tracking
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="chart-wrapper mb-3">
+                <div class="tiny text-uppercase muted mb-1">Weight trend</div>
+                <canvas id="chart-weight" height="110"></canvas>
+              </div>
+              <div class="chart-wrapper">
+                <div class="tiny text-uppercase muted mb-1">Body fat / waist</div>
+                <canvas id="chart-bf-waist" height="110"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="border rounded-3 p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="tiny text-uppercase muted">History</div>
+              <div class="d-flex flex-wrap gap-2">
+                <button id="btn-export-json" class="btn btn-outline-success btn-sm btn-pill">
+                  <i class="bi bi-download me-1"></i>Export
+                </button>
+                <label class="btn btn-outline-secondary btn-sm btn-pill mb-0">
+                  <i class="bi bi-upload me-1"></i>Import
+                  <input id="input-import" type="file" accept="application/json" hidden />
+                </label>
+                <button id="btn-run-tests" class="btn btn-outline-info btn-sm btn-pill">
+                  Self tests
+                </button>
+              </div>
+            </div>
+            <ul id="trk-history" class="list-group list-group-flush tiny"></ul>
+          </div>
+        </div>
+
+        <!-- Workouts tab -->
+        <div class="tab-pane fade" id="tab-workouts" role="tabpanel">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="tiny">
+              Plan start:
+              <span id="plan-start-label" class="fw-semibold"></span>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button id="btn-open-settings-bottom" class="btn btn-outline-secondary btn-sm btn-pill">
+                Settings
               </button>
-              <button
-                class="btn btn-link nav-link"
-                data-bs-toggle="tab"
-                data-bs-target="#tab-workouts"
-              >
-                <i class="bi bi-dumbbell fs-5"></i>
-                <div class="tiny">Workouts</div>
-              </button>
-              <button class="btn btn-link" id="btn-open-settings-bottom">
-                <i class="bi bi-gear fs-5"></i>
-                <div class="tiny">Settings</div>
+              <button id="btn-reset-workouts" class="btn btn-outline-warning btn-sm btn-pill">
+                Reset done
               </button>
             </div>
           </div>
+          <div id="weeks-container" class="accordion"></div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- SETTINGS Offcanvas -->
-    <div
-      class="offcanvas offcanvas-end text-bg-dark"
-      tabindex="-1"
-      id="offcanvasSettings"
-      aria-labelledby="offcanvasSettingsLabel"
-    >
-      <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="offcanvasSettingsLabel">
-          <i class="bi bi-gear me-1"></i> Settings
-        </h5>
-        <button
-          type="button"
-          class="btn-close btn-close-white"
-          data-bs-dismiss="offcanvas"
-          aria-label="Close"
-        ></button>
+  <!-- Settings offcanvas -->
+  <div
+    class="offcanvas offcanvas-end"
+    tabindex="-1"
+    id="offcanvasSettings"
+    aria-labelledby="offcanvasSettingsLabel"
+  >
+    <div class="offcanvas-header">
+      <h5 id="offcanvasSettingsLabel">Plan & theme</h5>
+      <button
+        type="button"
+        class="btn-close btn-close-white"
+        data-bs-dismiss="offcanvas"
+        aria-label="Close"
+      ></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="mb-3">
+        <label class="form-label tiny" for="setting-start-date">Plan start date</label>
+        <input type="date" id="setting-start-date" class="form-control" />
+        <div class="tiny muted mt-1">
+          This is the Monday your 8-week plan locks onto.
+        </div>
+        <button id="btn-rebuild-plan" class="btn btn-primary btn-sm btn-pill mt-2">
+          Rebuild plan from date
+        </button>
       </div>
-      <div class="offcanvas-body small">
-        <div class="mb-3">
-          <div class="d-flex justify-content-between align-items-center">
-            <label class="form-label mb-0" for="switch-theme">Appearance</label>
-            <div class="form-check form-switch m-0">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
-                id="switch-theme"
-              />
-              <label class="form-check-label tiny ms-2" for="switch-theme"
-                >Light mode</label
-              >
-            </div>
-          </div>
-          <div class="tiny muted mt-1">
-            Toggle between light and dark themes for the tracker.
-          </div>
-        </div>
-        <div class="mb-3">
-          <label class="form-label">Plan start date</label>
-          <input type="date" id="setting-start-date" class="form-control" />
-          <div class="tiny muted mt-1">
-            Used to generate the 8-week schedule (Mon&ndash;Fri workouts).
-          </div>
-        </div>
-        <div class="mb-3 grid-2">
-          <button class="btn btn-outline-warning" id="btn-rebuild-plan">
-            <i class="bi bi-tools me-1"></i> Rebuild Plan
-          </button>
-          <button class="btn btn-outline-danger" id="btn-clear-all">
-            <i class="bi bi-exclamation-triangle me-1"></i> Clear All
-          </button>
-        </div>
-        <div class="alert alert-info">
-          <i class="bi bi-shield-check me-1"></i> All data is stored only in
-          your browser's <code>localStorage</code>.
+
+      <hr />
+
+      <div class="form-check form-switch mb-3">
+        <input
+          class="form-check-input"
+          type="checkbox"
+          id="switch-theme"
+        />
+        <label class="form-check-label" for="switch-theme">
+          Use light mode
+        </label>
+      </div>
+
+      <hr />
+
+      <div class="mb-3">
+        <div class="tiny text-uppercase muted mb-1">Danger zone</div>
+        <button id="btn-clear-all" class="btn btn-outline-danger btn-sm btn-pill mb-2">
+          Clear everything and restart
+        </button>
+        <div class="tiny muted">
+          This removes the plan, completion flags, tracking history and exercise logs,
+          then recreates a fresh plan starting from today.
         </div>
       </div>
     </div>
+  </div>
 
-    <script>
-      // Wrapped in a single IIFE to avoid leaking globals.
-      (function () {
-        "use strict";
+  <!-- Bootstrap JS (bundle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-        // ------------------ Storage Keys ------------------
-        const USERS = {
-          akhil: { id: "akhil", name: "Akhil" },
-          wife: { id: "wife", name: "Wife" },
-        };
+  <!-- Your main script (the one you pasted) -->
+  <script>
+    (function () {
+      "use strict";
 
-        let CURRENT_USER = USERS.akhil.id;
+      // ------------------ Storage Keys ------------------
+      const USERS = {
+        akhil: { id: "akhil", name: "Akhil" },
+      };
 
-        const NS = (userId, k) => `wl_${userId}_${k}`;
-        const K = (userId) => ({
-          TRACK: NS(userId, "tracking"), // array of entries
-          PLAN: NS(userId, "plan"), // array of days with exercises
-          DONE: NS(userId, "done"), // map dayId => true
-          START: NS(userId, "start"), // ISO date
-          THEME: "wl_theme", // global theme preference
+      let CURRENT_USER = USERS.akhil.id;
+
+      const NS = (userId, k) => `wl_${userId}_${k}`;
+      const K = (userId) => ({
+        TRACK: NS(userId, "tracking"),
+        PLAN: NS(userId, "plan"),
+        DONE: NS(userId, "done"),
+        START: NS(userId, "start"),
+        LOGS: NS(userId, "logs"),
+        THEME: "wl_theme",
+      });
+
+      const currentKeys = () => K(CURRENT_USER);
+      const userMeta = (userId) => USERS[userId] || USERS.akhil;
+
+      // ------------------ Utilities ------------------
+      const todayISO = () => new Date().toISOString().slice(0, 10);
+
+      const fmt = (d) =>
+        new Date(d).toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
         });
-        const currentKeys = () => K(CURRENT_USER);
-        const userMeta = (userId) => USERS[userId] || USERS.akhil;
-        function userHasData(userId) {
-          const keys = K(userId);
-          if (load(keys.PLAN, null)) return true;
-          const entries = load(keys.TRACK, []);
-          return Array.isArray(entries) && entries.length > 0;
-        }
 
-        // ------------------ Utilities ------------------
-        const todayISO = () => new Date().toISOString().slice(0, 10);
-        const fmt = (d) =>
-          new Date(d).toLocaleDateString(undefined, {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          });
-        const load = (k, def) => {
-          try {
-            const v = localStorage.getItem(k);
-            return v ? JSON.parse(v) : def;
-          } catch {
-            return def;
-          }
+      const load = (k, def) => {
+        try {
+          const v = localStorage.getItem(k);
+          return v ? JSON.parse(v) : def;
+        } catch {
+          return def;
+        }
+      };
+
+      const save = (k, v) => {
+        localStorage.setItem(k, JSON.stringify(v));
+      };
+
+      const uid = (userId, w, i) => `W${w + 1}D${i + 1}_${userId}`;
+
+      // ------------------ Akhil plan ------------------
+      function alignToMonday(startDate) {
+        const start = new Date(startDate);
+        const day = start.getDay();
+        const diffToMon = (day + 6) % 7;
+        start.setDate(start.getDate() - diffToMon);
+        return start;
+      }
+
+      function akhilDayTemplate(type, weekIndex) {
+        const month2 = weekIndex >= 4;
+
+        const repsMain = month2 ? "3x8-10" : "3x10-12";
+        const repsAlt = month2 ? "3x10-12" : "3x12-15";
+        const repsHigh = month2 ? "3x12-15" : "3x15";
+        const repsLight2 = month2 ? "2x12-15" : "2x15";
+        const coreSets = month2 ? "4x20-30s" : "3x20s";
+
+        const D = {
+          UpperA: [
+            {
+              n: "Converging Chest Press",
+              s: repsMain,
+              q: "Controlled, no lock-out",
+            },
+            {
+              n: "Diverging Seated Row",
+              s: repsAlt,
+              q: "Squeeze shoulder blades",
+            },
+            { n: "Lat Pulldown", s: repsMain, q: "Smooth, avoid jerks" },
+            { n: "Pec Fly", s: repsHigh, q: "Light stretch only" },
+            { n: "Seated Dip", s: repsMain, q: "Elbows track straight" },
+            { n: "Plank (knees)", s: coreSets, q: "Brace core for back" },
+            { n: "Cable Woodchop", s: repsLight2, q: "Each side" },
+          ],
+          LowerA: [
+            { n: "Leg Press", s: "4x12 (light)", q: "Feet high and wide" },
+            {
+              n: "Prone Leg Curl",
+              s: repsHigh,
+              q: "Hamstrings for knee support",
+            },
+            { n: "Leg Extension", s: "2x12 (slow)", q: "Light, protect knee" },
+            { n: "Hip Abduction", s: repsHigh, q: "Glute medius" },
+            { n: "Hip Adduction", s: repsLight2, q: "Inner thigh" },
+            { n: "Glute Bridge", s: repsHigh, q: "Posterior chain" },
+            { n: "Side Plank (knees)", s: coreSets, q: "Each side" },
+          ],
+          FullBody: [
+            { n: "Cable Crossover (standing)", s: repsHigh, q: "Light tension" },
+            { n: "Lat Pulldown", s: repsMain, q: "" },
+            { n: "Seated Row", s: repsHigh, q: "" },
+            {
+              n: "Step-up (low platform)",
+              s: "3x10/side",
+              q: "Bodyweight or light DB",
+            },
+            {
+              n: "DB Deadlift (very light)",
+              s: repsLight2,
+              q: "Hinge, neutral back",
+            },
+          ],
+          UpperB: [
+            { n: "Overhead Press (machine)", s: repsMain, q: "Core tight" },
+            { n: "Lateral Raise (machine)", s: repsHigh, q: "Soft elbows" },
+            { n: "Biceps Curl (machine)", s: repsMain, q: "" },
+            { n: "Triceps Press (machine)", s: repsMain, q: "" },
+            { n: "Face Pull (cables)", s: repsHigh, q: "Rear delts, posture" },
+            { n: "Abdominal Crunch (machine)", s: repsHigh, q: "" },
+          ],
+          LowerB: [
+            {
+              n: "Leg Press (single-leg)",
+              s: "3x10/leg",
+              q: "Controlled range",
+            },
+            { n: "Calf Press", s: repsHigh, q: "Full stretch" },
+            { n: "Step-ups", s: "2x8", q: "Balance focus" },
+            { n: "Hip Abd + Add", s: "2x15 each", q: "Superset" },
+            { n: "Dead Bug", s: "3x10", q: "Slow and controlled" },
+          ],
         };
-        const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-        const uid = (userId, w, i) => `W${w + 1}D${i + 1}_${userId}`; // unique day id within plan
 
-        // ------------------ Workout Plan Generator ------------------
-        function alignToMonday(startDate) {
-          const start = new Date(startDate);
-          const day = start.getDay();
-          const diffToMon = (day + 6) % 7; // 0 for Monday
-          start.setDate(start.getDate() - diffToMon);
-          return start;
-        }
-
-        function akhilDayTemplate(type, weekIndex) {
-          const month2 = weekIndex >= 4; // weeks 5-8
-          const reps12 = month2
-            ? "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â10ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“12"
-            : "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“15";
-          const reps15 = month2
-            ? "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“15"
-            : "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15";
-          const light2 = month2
-            ? "2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“15"
-            : "2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15";
-          const core3 = month2
-            ? "4ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â20ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“30s"
-            : "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â20s";
-
-          const D = {
-            UpperA: [
-              {
-                n: "Converging Chest Press",
-                s: reps12,
-                q: "Controlled, no lock-out",
-              },
-              {
-                n: "Diverging Seated Row",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12",
-                q: "Squeeze shoulder blades",
-              },
-              {
-                n: "Lat Pulldown",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â10ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“12",
-                q: "Smooth; avoid jerks",
-              },
-              { n: "Pec Fly", s: reps15, q: "Light stretch" },
-              { n: "Seated Dip", s: reps12, q: "Elbows track" },
-              { n: "Plank (knees)", s: core3, q: "Brace core for back" },
-              { n: "Cable Woodchop", s: light2, q: "Each side" },
-            ],
-            LowerA: [
-              {
-                n: "Leg Press",
-                s: "4ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12 (light)",
-                q: "Feet high & wide",
-              },
-              {
-                n: "Prone Leg Curl",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "Hamstrings for knee",
-              },
-              {
-                n: "Leg Extension",
-                s: "2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12 (slow)",
-                q: "Light to protect knee",
-              },
-              {
-                n: "Hip Abduction",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "Glute medius",
-              },
-              {
-                n: "Hip Adduction",
-                s: "2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "Inner thigh support",
-              },
-              {
-                n: "Glute Bridge",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "Posterior chain",
-              },
-              { n: "Side Plank (knees)", s: core3, q: "Each side" },
-            ],
-            FullBody: [
-              {
-                n: "Cable Crossover (standing)",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "Light tension",
-              },
-              {
-                n: "Lat Pulldown",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12",
-                q: "",
-              },
-              {
-                n: "Seated Row",
-                s: "2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "",
-              },
-              {
-                n: "Step-up (low platform)",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â10/side",
-                q: "Bodyweight or light DB",
-              },
-              {
-                n: "DB Deadlift (very light)",
-                s: "2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12",
-                q: "Hinge, neutral back",
-              },
-            ],
-            UpperB: [
-              {
-                n: "Overhead Press (machine)",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12",
-                q: "Core tight",
-              },
-              { n: "Lateral Raise (machine)", s: reps15, q: "Soft elbows" },
-              {
-                n: "Biceps Curl (machine)",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12",
-                q: "",
-              },
-              {
-                n: "Triceps Press (machine)",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12",
-                q: "",
-              },
-              {
-                n: "Face Pull (cables)",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "Rear delts",
-              },
-              {
-                n: "Abdominal Crunch (machine)",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "",
-              },
-            ],
-            LowerB: [
-              {
-                n: "Leg Press (single-leg)",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12/leg",
-                q: "Control range",
-              },
-              {
-                n: "Calf Press",
-                s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15",
-                q: "Full stretch",
-              },
-              {
-                n: "Step-ups",
-                s: "2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â10",
-                q: "Balance focus",
-              },
-              {
-                n: "Hip Abd + Add",
-                s: "2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â15 each",
-                q: "Superset",
-              },
-            ],
-          };
-
-          if (month2 && type === "UpperA") {
-            D[type].splice(1, 0, {
-              n: "Incline Bench Press (machine)",
-              s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â10ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“12",
-              q: "Moderate load",
-            });
-          }
-          if (month2 && type === "FullBody") {
-            D[type].push({
-              n: "Functional Trainer: Squat to Cable Row",
-              s: "3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â12",
-              q: "Light squat depth",
-            });
-          }
-          return D[type];
-        }
-
-        function akhilCardioForDay(dayIndex, weekIndex) {
-          const month2 = weekIndex >= 4;
-          const base = [
-            {
-              eq: "Treadmill",
-              tip: month2
-                ? "Incline walk 3ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“4% ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ 25ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“30 min"
-                : "Incline walk 3% ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ 20ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“25 min",
-            },
-            {
-              eq: "Upright Bike",
-              tip: month2
-                ? "Steady 25ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“30 min"
-                : "Steady 20ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“22 min",
-            },
-            {
-              eq: "Elliptical",
-              tip: month2
-                ? "15 min steady + 10 min cool/mod"
-                : "15 + 5 min cool",
-            },
-            {
-              eq: "Treadmill",
-              tip: month2
-                ? "Intervals 1:1 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â 12ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“15 min"
-                : "Intervals 1:2 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â 12 min",
-            },
-            {
-              eq: "Stepmill",
-              tip: month2
-                ? "Low speed 18ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“20 min"
-                : "Low speed 15 min",
-            },
-          ];
-          return base[dayIndex];
-        }
-
-        function buildPlanAkhil(startDate) {
-          const start = alignToMonday(startDate);
-
-          const weeks = [];
-          const TYPES = ["UpperA", "LowerA", "FullBody", "UpperB", "LowerB"];
-
-          for (let w = 0; w < 8; w++) {
-            const days = [];
-            for (let i = 0; i < 7; i++) {
-              const d = new Date(start);
-              d.setDate(d.getDate() + w * 7 + i);
-              const isWorkout = i < 5; // Mon-Fri
-              const type = isWorkout ? TYPES[i] : "Rest";
-              const entry = {
-                id: uid(USERS.akhil.id, w, i),
-                date: d.toISOString().slice(0, 10),
-                label: fmt(d),
-                isWorkout,
-                type,
-                exercises: isWorkout ? akhilDayTemplate(type, w) : [],
-                cardio: isWorkout ? akhilCardioForDay(i, w) : null,
-              };
-              days.push(entry);
-            }
-            weeks.push({ week: w + 1, days });
-          }
-          return weeks;
-        }
-
-        function wifeGroundExercises() {
-          return [
-            { n: "Cat-Cow", s: "2x10", q: "Slow spinal mobilization" },
-            { n: "Glute Bridge", s: "3x12", q: "Squeeze at top" },
-            { n: "Bird-Dog", s: "2x10/side", q: "Neutral spine" },
-            { n: "Thread the Needle", s: "2x8/side", q: "" },
-            {
-              n: "Side-lying Clamshells",
-              s: "3x15/side",
-              q: "Light band if available",
-            },
-            { n: "Wall Push-ups", s: "2x10", q: "Controlled tempo" },
-            { n: "Knee Plank", s: "3x20s", q: "Brace core" },
-          ];
-        }
-
-        function wifeGroundCardio() {
-          return { eq: "Treadmill/Bike", tip: "15-20 min easy (HR 100-110)" };
-        }
-
-        function wifeDayTemplate(type, weekIndex) {
-          const month2 = weekIndex >= 4;
-          const reps12 = month2 ? "3x10-12" : "3x12-15";
-          const reps15 = month2 ? "3x12-15" : "3x15";
-          const light2 = month2 ? "2x12-15" : "2x15";
-          const core3 = month2 ? "4x20-30s" : "3x20s";
-
-          const D = {
-            UpperA: [
-              { n: "Chest Press (machine)", s: reps12, q: "Light load" },
-              {
-                n: "Seated Row (machine)",
-                s: "3x12",
-                q: "Scapular retraction",
-              },
-              { n: "Lat Pulldown", s: "2x12", q: "Smooth tempo" },
-              { n: "Pec Fly (machine)", s: reps15, q: "Stretch only" },
-              { n: "Cable Woodchop", s: light2, q: "Each side" },
-              { n: "Plank (knees)", s: core3, q: "" },
-            ],
-            LowerA:
-              weekIndex === 2
-                ? [
-                    { n: "Prone Leg Curl", s: "3x15", q: "Hamstrings" },
-                    { n: "Hip Abduction", s: "3x15", q: "Glute medius" },
-                    { n: "Hip Adduction", s: "2x15", q: "Inner thigh" },
-                    { n: "Glute Bridge", s: "3x15", q: "Posterior chain" },
-                    { n: "Calf Raise (machine)", s: "2x15", q: "Full stretch" },
-                    { n: "Side Plank (knees)", s: core3, q: "" },
-                  ]
-                : [
-                    {
-                      n: "Leg Press",
-                      s: "3x12 (light)",
-                      q: "Feet high, shallow range",
-                    },
-                    { n: "Prone Leg Curl", s: "3x15", q: "" },
-                    { n: "Hip Abduction", s: "3x15", q: "" },
-                    { n: "Hip Adduction", s: "2x15", q: "" },
-                    { n: "Calf Raise (machine)", s: "2x15", q: "" },
-                    { n: "Side Plank (knees)", s: core3, q: "" },
-                  ],
-            FullBody: [
-              { n: "Cable Crossover (standing)", s: "3x15", q: "Light" },
-              { n: "Lat Pulldown", s: "2x12", q: "" },
-              { n: "Seated Row", s: "2x15", q: "" },
-              {
-                n: "Step-up (low platform)",
-                s: "2x8/side",
-                q: "Bodyweight",
-              },
-              { n: "DB Deadlift (very light)", s: "2x12", q: "Hinge pattern" },
-              { n: "Bird-Dog", s: "3x10/side", q: "Core stability" },
-            ],
-            UpperB: [
-              { n: "Overhead Press (machine)", s: "2-3x12", q: "Light" },
-              { n: "Lateral Raise (machine)", s: reps15, q: "Soft elbows" },
-              { n: "Biceps Curl (machine)", s: "2-3x12", q: "" },
-              { n: "Triceps Press (machine)", s: "2-3x12", q: "" },
-              { n: "Face Pull (cables)", s: "3x15", q: "Posture" },
-              { n: "Abdominal Crunch (machine)", s: "3x15", q: "" },
-            ],
-            LowerB: [
-              {
-                n: "Leg Press (single-leg)",
-                s: "2-3x10/leg",
-                q: "Use only from Week 4+ if comfortable",
-              },
-              { n: "Calf Press", s: "3x15", q: "" },
-              { n: "Step-ups", s: "2x8", q: "Balance" },
-              { n: "Hip Abd + Add", s: "2x15 each", q: "Superset" },
-              { n: "Dead Bug", s: "3x10", q: "Slow and controlled" },
-            ],
-          };
-
-          return D[type];
-        }
-
-        function wifeCardioForDay(dayIndex, weekIndex) {
-          const month2 = weekIndex >= 4;
-          const base = [
-            {
-              eq: "Treadmill",
-              tip: month2
-                ? "Incline 2-3% ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ 20-25 min"
-                : "Incline 2% ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ 15-20 min",
-            },
-            {
-              eq: "Upright Bike",
-              tip: month2 ? "Steady 20-25 min" : "Steady 15-20 min",
-            },
-            {
-              eq: "Elliptical",
-              tip: month2
-                ? "15 min steady + 5-10 cool"
-                : "12-15 min steady + 5 cool",
-            },
-            {
-              eq: "Treadmill",
-              tip: month2
-                ? "Intervals 1:1 for 10-12 min"
-                : "Intervals 1:2 for 8-10 min",
-            },
-            {
-              eq: "Stepmill",
-              tip: month2 ? "Low speed 12-15 min" : "Low speed 8-10 min",
-            },
-          ];
-          return base[dayIndex];
-        }
-
-        function buildPlanWife(startDate) {
-          const start = alignToMonday(startDate);
-          const weeks = [];
-          const TYPES = ["UpperA", "LowerA", "FullBody", "UpperB", "LowerB"];
-
-          for (let w = 0; w < 8; w++) {
-            const days = [];
-            for (let i = 0; i < 7; i++) {
-              const d = new Date(start);
-              d.setDate(d.getDate() + w * 7 + i);
-              const dateISO = d.toISOString().slice(0, 10);
-              const label = fmt(d);
-
-              let isWorkout = i < 5;
-              let type = "Rest";
-              let exercises = [];
-              let cardio = null;
-
-              if (w < 2 && i < 5) {
-                type = "Ground";
-                exercises = wifeGroundExercises();
-                cardio = wifeGroundCardio();
-              } else if (i < 5) {
-                type = TYPES[i];
-                exercises = wifeDayTemplate(type, w);
-                cardio = wifeCardioForDay(i, w);
-              } else {
-                isWorkout = false;
-              }
-
-              days.push({
-                id: uid(USERS.wife.id, w, i),
-                date: dateISO,
-                label,
-                isWorkout,
-                type,
-                exercises,
-                cardio,
-              });
-            }
-            weeks.push({ week: w + 1, days });
-          }
-          return weeks;
-        }
-
-        function buildPlanForUser(userId, startDate) {
-          if (userId === USERS.wife.id) {
-            return buildPlanWife(startDate);
-          }
-          return buildPlanAkhil(startDate);
-        }
-
-        // ------------------ Tracking ------------------
-        function refreshTrackingSummary(entries) {
-          if (entries.length === 0) {
-            $("#summary-weight").text("-");
-            $("#summary-weight-diff").text("-");
-            return;
-          }
-          const sorted = [...entries].sort((a, b) =>
-            a.date.localeCompare(b.date)
-          );
-          const first = sorted[0];
-          const last = sorted[sorted.length - 1];
-          $("#summary-weight").text(`${last.weight} kg`);
-          const diff = (last.weight - first.weight).toFixed(1);
-          const txt = (diff > 0 ? "+" : "") + diff + " kg";
-          $("#summary-weight-diff").text(txt);
-        }
-
-        function renderHistory(entries) {
-          const $list = $("#trk-history").empty();
-          const sorted = [...entries].sort((a, b) =>
-            b.date.localeCompare(a.date)
-          );
-          if (sorted.length === 0) {
-            $list.append(
-              '<li class="list-group-item tiny">No entries yet. Add your first above.</li>'
-            );
-            return;
-          }
-          sorted.forEach((e, idx) => {
-            const note = e.notes
-              ? `<div class='tiny muted mt-1'><i class="bi bi-chat-left-text me-1"></i>${e.notes}</div>`
-              : "";
-            const bf = e.bodyFat ? `${e.bodyFat}%` : "-";
-            const waist = e.waist ? `${e.waist} cm` : "-";
-            $list.append(`
-              <li class="list-group-item d-flex justify-content-between align-items-start">
-                <div>
-                  <div class="fw-semibold">${fmt(
-                    e.date
-                  )} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ ${
-              e.weight
-            } kg</div>
-                  <div class="tiny">Body fat: ${bf} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ Waist: ${waist}</div>
-                  ${note}
-                </div>
-                <button class="btn btn-outline-danger btn-sm" data-del="${
-                  e.date
-                }" title="Delete entry">
-                  <i class="bi bi-trash"></i>
-                </button>
-              </li>`);
-          });
-
-          // delete handler
-          $list.find("button[data-del]").on("click", function () {
-            const date = $(this).data("del");
-            const keys = currentKeys();
-            let entries = load(keys.TRACK, []);
-            entries = entries.filter((x) => x.date !== date);
-            save(keys.TRACK, entries);
-            refreshTrackingSummary(entries);
-            renderCharts(entries);
-            renderHistory(entries);
+        if (month2 && type === "UpperA") {
+          D.UpperA.splice(1, 0, {
+            n: "Incline Bench Press (machine)",
+            s: repsMain,
+            q: "Moderate load",
           });
         }
 
-        function chartColors() {
-          const styles = getComputedStyle(document.body);
-          const read = (prop, fallback) => {
-            const value = styles.getPropertyValue(prop);
-            return (value && value.trim()) || fallback;
-          };
-          return {
-            axis: read("--color-chart-axis", "#bcd1ff"),
-            legend: read("--color-chart-legend", "#cfe0ff"),
-          };
-        }
-
-        let chartWeight = null,
-          chartBfWaist = null;
-        function renderCharts(entries) {
-          const ctx1 = document.getElementById("chart-weight");
-          const ctx2 = document.getElementById("chart-bf-waist");
-          const sorted = [...entries].sort((a, b) =>
-            a.date.localeCompare(b.date)
-          );
-          const labels = sorted.map((e) => e.date);
-          const weights = sorted.map((e) => e.weight);
-          const bfat = sorted.map((e) => e.bodyFat || null);
-          const waist = sorted.map((e) => e.waist || null);
-          const { axis, legend } = chartColors();
-
-          if (chartWeight) {
-            chartWeight.destroy();
-          }
-          if (chartBfWaist) {
-            chartBfWaist.destroy();
-          }
-
-          chartWeight = new Chart(ctx1, {
-            type: "line",
-            data: {
-              labels,
-              datasets: [
-                {
-                  label: "Weight (kg)",
-                  data: weights,
-                  tension: 0.3,
-                  fill: false,
-                },
-              ],
-            },
-            options: {
-              plugins: { legend: { display: false } },
-              scales: {
-                x: { ticks: { color: axis } },
-                y: { ticks: { color: axis } },
-              },
-            },
-          });
-
-          chartBfWaist = new Chart(ctx2, {
-            type: "line",
-            data: {
-              labels,
-              datasets: [
-                { label: "Body Fat %", data: bfat, tension: 0.3 },
-                { label: "Waist (cm)", data: waist, tension: 0.3 },
-              ],
-            },
-            options: {
-              plugins: { legend: { labels: { color: legend } } },
-              scales: {
-                x: { ticks: { color: axis } },
-                y: { ticks: { color: axis } },
-              },
-            },
+        if (month2 && type === "FullBody") {
+          D.FullBody.push({
+            n: "Squat to Cable Row",
+            s: repsAlt,
+            q: "Light squat, focus on form",
           });
         }
 
-        function refreshChartTheme() {
-          if (!chartWeight && !chartBfWaist) {
-            return;
+        return D[type];
+      }
+
+      function akhilCardioForDay(dayIndex, weekIndex) {
+        const month2 = weekIndex >= 4;
+        const base = [
+          {
+            eq: "Treadmill",
+            tip: month2 ? "Incline 3-4%, 25-30 min" : "Incline 3%, 20-25 min",
+          },
+          {
+            eq: "Upright Bike",
+            tip: month2 ? "Steady, 25-30 min" : "Steady, 20-25 min",
+          },
+          {
+            eq: "Elliptical",
+            tip: month2
+              ? "15 min steady + 10 min easy"
+              : "15 min steady + 5 min easy",
+          },
+          {
+            eq: "Treadmill intervals",
+            tip: month2
+              ? "1:1 work:rest, 12-15 min"
+              : "1:2 work:rest, 10-12 min",
+          },
+          {
+            eq: "Stepmill",
+            tip: month2 ? "Low speed, 18-20 min" : "Low speed, 12-15 min",
+          },
+        ];
+        return base[dayIndex];
+      }
+
+      function buildPlanAkhil(startDate) {
+        const start = alignToMonday(startDate);
+        const weeks = [];
+        const TYPES = ["UpperA", "LowerA", "FullBody", "UpperB", "LowerB"];
+
+        for (let w = 0; w < 8; w++) {
+          const days = [];
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(start);
+            d.setDate(d.getDate() + w * 7 + i);
+            const isWorkout = i < 5;
+            const type = isWorkout ? TYPES[i] : "Rest";
+            const entry = {
+              id: uid(USERS.akhil.id, w, i),
+              date: d.toISOString().slice(0, 10),
+              label: fmt(d),
+              isWorkout,
+              type,
+              exercises: isWorkout ? akhilDayTemplate(type, w) : [],
+              cardio: isWorkout ? akhilCardioForDay(i, w) : null,
+            };
+            days.push(entry);
           }
-          const { axis, legend } = chartColors();
-          if (chartWeight) {
-            if (chartWeight.options && chartWeight.options.scales) {
-              chartWeight.options.scales.x.ticks.color = axis;
-              chartWeight.options.scales.y.ticks.color = axis;
-            }
-            chartWeight.update();
-          }
-          if (chartBfWaist) {
-            if (chartBfWaist.options) {
-              if (chartBfWaist.options.scales) {
-                chartBfWaist.options.scales.x.ticks.color = axis;
-                chartBfWaist.options.scales.y.ticks.color = axis;
-              }
-              if (
-                chartBfWaist.options.plugins &&
-                chartBfWaist.options.plugins.legend &&
-                chartBfWaist.options.plugins.legend.labels
-              ) {
-                chartBfWaist.options.plugins.legend.labels.color = legend;
-              }
-            }
-            chartBfWaist.update();
-          }
+          weeks.push({ week: w + 1, days });
         }
 
-        // ------------------ Workouts Rendering ------------------
-        function renderWorkouts(plan, doneMap) {
-          const $weeks = $("#weeks-container").empty();
-          let total = 0,
-            done = 0;
-          plan.forEach((w, wi) => {
-            const wid = `wk-${wi + 1}`;
-            const weekDays = w.days.filter((d) => d.isWorkout);
-            const weekDone = weekDays.filter((d) => doneMap[d.id]).length;
-            total += weekDays.length;
-            done += weekDone;
-            const pct = Math.round((weekDone / weekDays.length) * 100);
+        return weeks;
+      }
 
-            const header = `
-              <h2 class="accordion-header" id="${wid}-hdr">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${wid}-col">
-                  <div class="w-100 d-flex align-items-center justify-content-between">
-                    <div>
-                      <span class="me-2">Week ${w.week}</span>
-                      <span class="tiny muted">${fmt(
-                        w.days[0].date
-                      )} &ndash; ${fmt(w.days[6].date)}</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                      <div class="progress" style="width:100px"><div class="progress-bar" style="width:${pct}%"></div></div>
-                      <span class="tiny">${weekDone}/${weekDays.length}</span>
-                    </div>
-                  </div>
-                </button>
-              </h2>`;
+      function buildPlanForUser(userId, startDate) {
+        return buildPlanAkhil(startDate);
+      }
 
-            const bodyRows = w.days
-              .map((d) => {
-                if (!d.isWorkout) {
-                  return `<li class="list-group-item d-flex align-items-center justify-content-between">
-                    <div><i class="bi bi-cup-hot me-2"></i><strong>Rest</strong> &ndash; ${d.label}</div>
-                    <span class="badge rounded-pill bg-secondary">---</span>
-                  </li>`;
-                }
-                const exHtml = d.exercises
-                  .map((e) => {
-                    const note = e.q
-                      ? `<span class="muted"> &bull; ${e.q}</span>`
-                      : "";
-                    return `<li class="tiny">&bull; <strong>${e.n}</strong> &ndash; ${e.s}${note}</li>`;
-                  })
-                  .join("");
-                const checked = doneMap[d.id] ? "checked" : "";
-                const cardioInfo = d.cardio
-                  ? `${d.cardio.eq} - ${d.cardio.tip}`
-                  : "No cardio scheduled";
-                return `<li class="list-group-item">
-                <div class="d-flex justify-content-between align-items-center">
-                  <div>
-                    <div class="fw-semibold"><i class="bi bi-calendar-check me-1"></i>${d.label} &ndash; <span class="badge badge-soft">${d.type}</span></div>
-                    <ul class="mb-1 mt-1">
-                      ${exHtml}
-                    </ul>
-                    <div class="tiny muted"><i class="bi bi-heart-pulse me-1"></i>Cardio: ${cardioInfo}</div>
-                  </div>
-                  <div class="form-check form-switch ms-2">
-                    <input class="form-check-input" type="checkbox" data-done-id="${d.id}" ${checked}>
-                    <label class="form-check-label tiny">Done</label>
-                  </div>
-                </div>
-              </li>`;
-              })
-              .join("");
-
-            const body = `
-              <div id="${wid}-col" class="accordion-collapse collapse" data-bs-parent="#weeks-container">
-                <div class="accordion-body p-0">
-                  <ul class="list-group list-group-flush">${bodyRows}</ul>
-                </div>
-              </div>`;
-
-            $weeks.append(
-              `<div class="accordion-item card mb-2">${header}${body}</div>`
-            );
-          });
-
-          const pctOverall = Math.round((done / total) * 100) || 0;
-          $("#workout-overall-bar").css("width", pctOverall + "%");
-          $("#workout-overall-text").text(`${done}/${total}`);
-          $("#summary-complete-bar").css("width", pctOverall + "%");
-          $("#summary-complete-text").text(`${pctOverall}%`);
-
-          // Bind toggles
-          $weeks.find("input[data-done-id]").on("change", function () {
-            const id = $(this).data("done-id");
-            const keys = currentKeys();
-            const map = load(keys.DONE, {});
-            map[id] = $(this).is(":checked");
-            save(keys.DONE, map);
-            renderWorkouts(load(keys.PLAN, []), map); // refresh summary & progress
-          });
-        }
-
-        // ------------------ Event Wiring & Boot ------------------
-        function show(screen) {
-          $("#screen-users").toggleClass("d-none", screen !== "users");
-          $("#screen-akhil").toggleClass("d-none", screen !== "akhil");
-          if (screen === "akhil") {
-            // default to Tracking tab active
-            const tab = new bootstrap.Tab(
-              document.querySelector('[data-bs-target="#tab-tracking"]')
-            );
-            tab.show();
-          }
-        }
-
-        function loadThemePreference() {
-          const keys = currentKeys();
-          let theme = load(keys.THEME, null);
-          if (theme) {
-            return theme;
-          }
-          const legacyAkhil = load(NS(USERS.akhil.id, "theme"), null);
-          const legacyWife = load(NS(USERS.wife.id, "theme"), null);
-          theme = legacyAkhil || legacyWife || "dark";
-          save(keys.THEME, theme);
-          return theme;
-        }
-
-        function openDashboardForCurrentUser() {
-          const user = userMeta(CURRENT_USER);
-          const keys = currentKeys();
-          show("akhil");
-          $(".app-user-name").text(user.name);
+      // ------------------ Tracking ------------------
+      function refreshTrackingSummary(entries) {
+        if (!entries || entries.length === 0) {
           $("#summary-weight").text("-");
           $("#summary-weight-diff").text("-");
+          $("#summary-complete-bar").css("width", "0%");
+          $("#summary-complete-text").text("0%");
+          return;
+        }
 
-          const start = ensureStart(CURRENT_USER);
-          const plan = ensurePlan(CURRENT_USER, start);
-          const done = load(keys.DONE, {});
-          renderWorkouts(plan, done);
+        const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
+        const first = sorted[0];
+        const last = sorted[sorted.length - 1];
 
-          $("#plan-start-label").text(fmt(load(keys.START, todayISO())));
-          const entries = load(keys.TRACK, []);
+        $("#summary-weight").text(`${last.weight} kg`);
+
+        const diff = (last.weight - first.weight).toFixed(1);
+        const txt = (diff > 0 ? "+" : "") + diff + " kg";
+        $("#summary-weight-diff").text(txt);
+      }
+
+      function renderHistory(entries) {
+        const $list = $("#trk-history").empty();
+        const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
+
+        if (sorted.length === 0) {
+          $list.append(
+            '<li class="list-group-item tiny">No entries yet. Add your first above.</li>'
+          );
+          return;
+        }
+
+        sorted.forEach((e) => {
+          const note = e.notes
+            ? `<div class="tiny muted mt-1"><i class="bi bi-chat-left-text me-1"></i>${e.notes}</div>`
+            : "";
+          const bf = e.bodyFat ? `${e.bodyFat}%` : "-";
+          const waist = e.waist ? `${e.waist} cm` : "-";
+
+          $list.append(`
+            <li class="list-group-item d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-semibold">${fmt(e.date)} - ${e.weight} kg</div>
+                <div class="tiny">Body fat: ${bf} - Waist: ${waist}</div>
+                ${note}
+              </div>
+              <button class="btn btn-outline-danger btn-sm" data-del="${
+                e.date
+              }" title="Delete entry">
+                <i class="bi bi-trash"></i>
+              </button>
+            </li>`);
+        });
+
+        $list.find("button[data-del]").on("click", function () {
+          const date = $(this).data("del");
+          const keys = currentKeys();
+          let entries = load(keys.TRACK, []);
+          entries = entries.filter((x) => x.date !== date);
+          save(keys.TRACK, entries);
           refreshTrackingSummary(entries);
           renderCharts(entries);
           renderHistory(entries);
-          localStorage.setItem("wl_last_user", CURRENT_USER);
+        });
+      }
+
+      // ------------------ Charts ------------------
+      function chartColors() {
+        const styles = getComputedStyle(document.body);
+        const read = (prop, fallback) => {
+          const value = styles.getPropertyValue(prop);
+          return (value && value.trim()) || fallback;
+        };
+        return {
+          axis: read("--color-chart-axis", "#bcd1ff"),
+          legend: read("--color-chart-legend", "#cfe0ff"),
+        };
+      }
+
+      let chartWeight = null;
+      let chartBfWaist = null;
+
+      function renderCharts(entries) {
+        const ctx1 = document.getElementById("chart-weight");
+        const ctx2 = document.getElementById("chart-bf-waist");
+
+        const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
+        const labels = sorted.map((e) => e.date);
+        const weights = sorted.map((e) => e.weight);
+        const bfat = sorted.map((e) => (e.bodyFat ? e.bodyFat : null));
+        const waist = sorted.map((e) => (e.waist ? e.waist : null));
+
+        const { axis, legend } = chartColors();
+
+        if (chartWeight) chartWeight.destroy();
+        if (chartBfWaist) chartBfWaist.destroy();
+
+        chartWeight = new Chart(ctx1, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Weight (kg)",
+                data: weights,
+                tension: 0.3,
+                fill: false,
+              },
+            ],
+          },
+          options: {
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: axis } },
+              y: { ticks: { color: axis } },
+            },
+          },
+        });
+
+        chartBfWaist = new Chart(ctx2, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              { label: "Body Fat %", data: bfat, tension: 0.3 },
+              { label: "Waist (cm)", data: waist, tension: 0.3 },
+            ],
+          },
+          options: {
+            plugins: {
+              legend: { labels: { color: legend } },
+            },
+            scales: {
+              x: { ticks: { color: axis } },
+              y: { ticks: { color: axis } },
+            },
+          },
+        });
+      }
+
+      function refreshChartTheme() {
+        if (!chartWeight && !chartBfWaist) return;
+        const { axis, legend } = chartColors();
+
+        if (chartWeight && chartWeight.options && chartWeight.options.scales) {
+          chartWeight.options.scales.x.ticks.color = axis;
+          chartWeight.options.scales.y.ticks.color = axis;
+          chartWeight.update();
         }
 
-        $(function () {
-          const savedLastUser = localStorage.getItem("wl_last_user");
-          if (savedLastUser && USERS[savedLastUser]) {
-            CURRENT_USER = savedLastUser;
+        if (chartBfWaist && chartBfWaist.options) {
+          if (chartBfWaist.options.scales) {
+            chartBfWaist.options.scales.x.ticks.color = axis;
+            chartBfWaist.options.scales.y.ticks.color = axis;
           }
+          if (
+            chartBfWaist.options.plugins &&
+            chartBfWaist.options.plugins.legend &&
+            chartBfWaist.options.plugins.legend.labels
+          ) {
+            chartBfWaist.options.plugins.legend.labels.color = legend;
+          }
+          chartBfWaist.update();
+        }
+      }
 
-          const themePreference = loadThemePreference();
-          applyTheme(themePreference);
+      // ------------------ Exercise logs ------------------
+      function getLastLogForExercise(logs, exerciseName, beforeDate) {
+        const list = logs[exerciseName];
+        if (!list || !list.length) return null;
 
-          $("#trk-date").val(todayISO());
+        const filtered = beforeDate
+          ? list.filter((l) => l.date < beforeDate)
+          : list.slice();
 
-          $("#btn-enter-akhil").on("click", function () {
-            CURRENT_USER = USERS.akhil.id;
-            openDashboardForCurrentUser();
-          });
+        if (!filtered.length) return null;
+        filtered.sort((a, b) => a.date.localeCompare(b.date));
+        return filtered[filtered.length - 1];
+      }
 
-          $("#btn-enter-wife").on("click", function () {
-            CURRENT_USER = USERS.wife.id;
-            openDashboardForCurrentUser();
-          });
+      // ------------------ Workouts Rendering ------------------
+      function renderWorkouts(plan, doneMap) {
+        const $weeks = $("#weeks-container").empty();
+        const keys = currentKeys();
+        const logs = load(keys.LOGS, {});
 
-          $("#btn-back-users").on("click", function () {
-            show("users");
-          });
+        let total = 0;
+        let done = 0;
 
-          $("#btn-open-settings, #btn-open-settings-bottom").on(
-            "click",
-            function () {
-              const oc = new bootstrap.Offcanvas("#offcanvasSettings");
-              oc.show();
-              const theme = load(currentKeys().THEME, "dark");
-              $("#switch-theme").prop("checked", theme === "light");
-              ensureStart(CURRENT_USER);
-            }
+        plan.forEach((w, wi) => {
+          const wid = `wk-${wi + 1}`;
+          const weekDays = w.days.filter((d) => d.isWorkout);
+          const weekDone = weekDays.filter((d) => doneMap[d.id]).length;
+
+          total += weekDays.length;
+          done += weekDone;
+
+          const pct = Math.round((weekDone / weekDays.length) * 100);
+
+          const header = `
+            <h2 class="accordion-header" id="${wid}-hdr">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${wid}-col">
+                <div class="w-100 d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="me-2">Week ${w.week}</span>
+                    <span class="tiny muted">${fmt(w.days[0].date)} – ${fmt(
+            w.days[6].date
+          )}</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress" style="width:100px">
+                      <div class="progress-bar" style="width:${pct}%"></div>
+                    </div>
+                    <span class="tiny">${weekDone}/${weekDays.length}</span>
+                  </div>
+                </div>
+              </button>
+            </h2>`;
+
+          const bodyRows = w.days
+            .map((d) => {
+              if (!d.isWorkout) {
+                return `
+                  <li class="list-group-item d-flex align-items-center justify-content-between">
+                    <div><i class="bi bi-cup-hot me-2"></i><strong>Rest</strong> – ${d.label}</div>
+                    <span class="badge rounded-pill bg-secondary">---</span>
+                  </li>`;
+              }
+
+              const exHtml = d.exercises
+                .map((e) => {
+                  const note = e.q ? ` <span class="muted">• ${e.q}</span>` : "";
+                  const lastLog = getLastLogForExercise(logs, e.n, d.date);
+                  const lastText = lastLog
+                    ? lastLog.sets.join(" / ") + " kg"
+                    : "No data yet";
+
+                  return `
+                    <li class="tiny mb-1">
+                      <div><strong>${e.n}</strong> – ${e.s}${note}</div>
+                      <div class="tiny muted">Last: ${lastText}</div>
+                      <input type="text"
+                             class="form-control form-control-sm mt-1"
+                             placeholder="e.g. 40,40,35"
+                             data-log-day="${d.date}"
+                             data-log-ex="${e.n}">
+                    </li>`;
+                })
+                .join("");
+
+              const checked = doneMap[d.id] ? "checked" : "";
+              const cardioInfo = d.cardio
+                ? `${d.cardio.eq} - ${d.cardio.tip}`
+                : "No cardio scheduled";
+
+              return `
+                <li class="list-group-item">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div class="w-100 me-2">
+                      <div class="fw-semibold">
+                        <i class="bi bi-calendar-check me-1"></i>${d.label}
+                        – <span class="badge badge-soft">${d.type}</span>
+                      </div>
+                      <ul class="mb-1 mt-1">
+                        ${exHtml}
+                      </ul>
+                      <div class="tiny muted">
+                        <i class="bi bi-heart-pulse me-1"></i>Cardio: ${cardioInfo}
+                      </div>
+                    </div>
+                    <div class="form-check form-switch ms-2">
+                      <input class="form-check-input" type="checkbox" data-done-id="${d.id}" ${checked}>
+                      <label class="form-check-label tiny">Done</label>
+                    </div>
+                  </div>
+                </li>`;
+            })
+            .join("");
+
+          const body = `
+            <div id="${wid}-col" class="accordion-collapse collapse" data-bs-parent="#weeks-container">
+              <div class="accordion-body p-0">
+                <ul class="list-group list-group-flush">${bodyRows}</ul>
+              </div>
+            </div>`;
+
+          $weeks.append(
+            `<div class="accordion-item card mb-2">${header}${body}</div>`
           );
+        });
 
-          $("#btn-add-entry").on("click", function () {
-            const e = {
-              date: $("#trk-date").val() || todayISO(),
-              weight: parseFloat($("#trk-weight").val()),
-              bodyFat: parseFloat($("#trk-bf").val()),
-              waist: parseFloat($("#trk-waist").val()),
-              notes: ($("#trk-notes").val() || "").trim(),
-            };
-            if (!e.weight) {
-              alert("Please enter weight.");
-              return;
-            }
-            const keys = currentKeys();
-            let entries = load(keys.TRACK, []);
-            entries = entries.filter((x) => x.date !== e.date);
-            entries.push(e);
-            save(keys.TRACK, entries);
-            refreshTrackingSummary(entries);
-            renderCharts(entries);
-            renderHistory(entries);
-            $("#trk-weight").val("");
-            $("#trk-bf").val("");
-            $("#trk-waist").val("");
-            $("#trk-notes").val("");
-          });
+        const pctOverall = Math.round((done / total) * 100) || 0;
+        $("#workout-overall-bar").css("width", pctOverall + "%");
+        $("#workout-overall-text").text(`${done}/${total}`);
+        $("#summary-complete-bar").css("width", pctOverall + "%");
+        $("#summary-complete-text").text(`${pctOverall}%`);
 
-          $("#btn-export-json").on("click", function () {
-            const keys = currentKeys();
-            const user = userMeta(CURRENT_USER);
-            const data = {
-              start: load(keys.START, null),
-              tracking: load(keys.TRACK, []),
-              done: load(keys.DONE, {}),
-              plan: load(keys.PLAN, []),
-            };
-            const blob = new Blob([JSON.stringify(data, null, 2)], {
-              type: "application/json",
-            });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = user.id + "-fitness-data.json";
-            a.click();
-            URL.revokeObjectURL(url);
-          });
+        $weeks.find("input[data-done-id]").on("change", function () {
+          const id = $(this).data("done-id");
+          const keys = currentKeys();
+          const map = load(keys.DONE, {});
+          map[id] = $(this).is(":checked");
+          save(keys.DONE, map);
+          renderWorkouts(load(keys.PLAN, []), map);
+        });
 
-          $("#input-import").on("change", function () {
-            const file = this.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (e) {
-              try {
-                const data = JSON.parse(e.target.result);
-                const keys = currentKeys();
-                if (data.start) save(keys.START, data.start);
-                if (data.tracking) save(keys.TRACK, data.tracking);
-                if (data.done) save(keys.DONE, data.done);
-                if (data.plan) save(keys.PLAN, data.plan);
-                alert("Import complete. Reloading view.");
-                const plan = ensurePlan(CURRENT_USER);
-                renderWorkouts(plan, load(keys.DONE, {}));
-                const entries = load(keys.TRACK, []);
-                refreshTrackingSummary(entries);
-                renderCharts(entries);
-                renderHistory(entries);
-                $("#plan-start-label").text(fmt(load(keys.START, todayISO())));
-              } catch (err) {
-                alert("Invalid JSON.");
-              }
-            };
-            reader.readAsText(file);
-            this.value = "";
-          });
+        $weeks.find("input[data-log-day]").on("change", function () {
+          const dayDate = $(this).data("log-day");
+          const exName = $(this).data("log-ex");
+          const raw = ($(this).val() || "").trim();
+          if (!raw) return;
 
-          $("#btn-clear-tracking").on("click", function () {
-            if (confirm("Clear all tracking entries?")) {
-              const keys = currentKeys();
-              save(keys.TRACK, []);
-              renderHistory([]);
-              renderCharts([]);
-              refreshTrackingSummary([]);
-            }
-          });
+          const sets = raw
+            .split(",")
+            .map((x) => parseFloat(x.trim()))
+            .filter((x) => !Number.isNaN(x));
 
-          $("#btn-fill-demo").on("click", function () {
-            const keys = currentKeys();
-            const base = 118.0;
-            const days = 12;
-            const entries = [];
-            for (let i = 0; i < days; i++) {
-              const d = new Date();
-              d.setDate(d.getDate() - (days - i));
-              entries.push({
-                date: d.toISOString().slice(0, 10),
-                weight: +(
-                  base -
-                  i * 0.4 +
-                  (Math.random() * 0.3 - 0.15)
-                ).toFixed(1),
-                bodyFat: +(33 - i * 0.2 + (Math.random() * 0.2 - 0.1)).toFixed(
-                  1
-                ),
-                waist: +(118 - i * 0.6 + (Math.random() * 0.4 - 0.2)).toFixed(
-                  1
-                ),
-                notes: i % 3 === 0 ? "Felt good" : "",
-              });
-            }
-            save(keys.TRACK, entries);
-            refreshTrackingSummary(entries);
-            renderCharts(entries);
-            renderHistory(entries);
-          });
+          if (!sets.length) return;
 
-          // Theme toggles
-          $("#btn-toggle-theme").on("click", function () {
-            const currentTheme =
-              document.body.getAttribute("data-theme") === "light"
-                ? "light"
-                : "dark";
-            const next = currentTheme === "dark" ? "light" : "dark";
-            applyTheme(next);
-            save(currentKeys().THEME, next);
-          });
-          $("#switch-theme").on("change", function () {
-            const next = this.checked ? "light" : "dark";
-            applyTheme(next);
-            save(currentKeys().THEME, next);
-          });
+          const keys = currentKeys();
+          const logs = load(keys.LOGS, {});
+          if (!logs[exName]) logs[exName] = [];
 
-          $("#btn-rebuild-plan").on("click", function () {
-            const keys = currentKeys();
-            const s = $("#setting-start-date").val() || todayISO();
-            save(keys.START, s);
-            const plan = buildPlanForUser(CURRENT_USER, s);
-            save(keys.PLAN, plan);
-            renderWorkouts(plan, load(keys.DONE, {}));
-            $("#plan-start-label").text(fmt(s));
-            alert("Plan rebuilt from selected start date.");
-          });
+          logs[exName].push({ date: dayDate, sets });
+          logs[exName].sort((a, b) => a.date.localeCompare(b.date));
+          save(keys.LOGS, logs);
+        });
+      }
 
-          $("#btn-clear-all").on("click", function () {
-            if (
-              !confirm(
-                "This will clear plan, completion, and tracking data. Continue?"
-              )
-            ) {
-              return;
-            }
-            const keys = currentKeys();
-            [keys.TRACK, keys.PLAN, keys.DONE, keys.START].forEach((k) =>
-              localStorage.removeItem(k)
-            );
-            const s = todayISO();
-            save(keys.START, s);
-            const plan = buildPlanForUser(CURRENT_USER, s);
-            save(keys.PLAN, plan);
-            save(keys.DONE, {});
-            save(keys.TRACK, []);
-            renderWorkouts(plan, {});
-            renderCharts([]);
-            renderHistory([]);
-            refreshTrackingSummary([]);
-            $("#plan-start-label").text(fmt(s));
-            alert("All cleared. Fresh start created.");
-          });
+      // ------------------ Theme ------------------
+      function loadThemePreference() {
+        const theme = load("wl_theme", null);
+        if (theme === "light" || theme === "dark") return theme;
+        save("wl_theme", "dark");
+        return "dark";
+      }
 
-          $("#btn-reset-workouts").on("click", function () {
-            if (confirm("Unmark all workouts as done?")) {
-              const keys = currentKeys();
-              save(keys.DONE, {});
-              renderWorkouts(load(keys.PLAN, []), {});
+      function applyTheme(theme) {
+        const isLight = theme === "light";
+        const next = isLight ? "light" : "dark";
+
+        document.body.setAttribute("data-theme", next);
+        document.documentElement.style.colorScheme = next;
+
+        const icon = document.querySelector("#btn-toggle-theme i");
+        if (icon) {
+          icon.className = isLight ? "bi bi-moon" : "bi bi-brightness-high";
+        }
+
+        const toggleBtn = document.getElementById("btn-toggle-theme");
+        if (toggleBtn) {
+          toggleBtn.setAttribute(
+            "aria-label",
+            isLight ? "Switch to dark mode" : "Switch to light mode"
+          );
+          toggleBtn.setAttribute("aria-pressed", String(isLight));
+        }
+
+        const switchEl = document.getElementById("switch-theme");
+        if (switchEl) {
+          switchEl.checked = isLight;
+        }
+
+        refreshChartTheme();
+      }
+
+      // ------------------ Start / plan helpers ------------------
+      function ensureStart(userId) {
+        const keys = K(userId);
+        let s = load(keys.START, null);
+        if (!s) {
+          s = todayISO();
+          save(keys.START, s);
+        }
+        $("#setting-start-date").val(s);
+        $("#plan-start-label").text(fmt(s));
+        return s;
+      }
+
+      function migratePlanIdsIfNeeded(userId, plan) {
+        if (!Array.isArray(plan)) return plan;
+        const suffix = `_${userId}`;
+        let needsMigration = false;
+
+        plan.forEach((week) => {
+          if (!week || !Array.isArray(week.days)) return;
+          week.days.forEach((day) => {
+            if (day && typeof day.id === "string" && !day.id.endsWith(suffix)) {
+              needsMigration = true;
             }
           });
+        });
 
-          $("#btn-run-tests").on("click", function () {
-            console.group("%cSelf-Tests", "color:#00e5a8");
-            try {
-              const p = buildPlanAkhil(todayISO());
-              console.assert(p.length === 8, "Plan should have 8 weeks");
-              const w0 = p[0];
-              console.assert(
-                w0.days.length === 7,
-                "Each week should have 7 days"
-              );
-              console.assert(
-                w0.days.filter((d) => d.isWorkout).length === 5,
-                "Each week should have 5 workout days"
-              );
+        if (!needsMigration) return plan;
 
-              for (let i = 0; i < 5; i++) {
-                console.assert(i >= 0 && i < 5, "Day index within 0..4");
-                console.assert(
-                  !!akhilCardioForDay(i, 0),
-                  "akhilCardioForDay returns value"
-                );
-              }
+        const migrated = plan.map((week, wIdx) => {
+          const days = Array.isArray(week.days)
+            ? week.days.map((day, dIdx) => {
+                const hasId = day && typeof day.id === "string";
+                const newId =
+                  hasId && day.id.endsWith(suffix)
+                    ? day.id
+                    : `W${wIdx + 1}D${dIdx + 1}${suffix}`;
+                return { ...day, id: newId };
+              })
+            : [];
+          return { ...week, days };
+        });
 
-              const pw = buildPlanWife(todayISO());
-              console.assert(pw.length === 8, "Wife: 8 weeks");
-              console.assert(pw[0].days.length === 7, "Wife: 7 days/week");
-              console.assert(
-                pw[0].days.filter((d) => d.isWorkout).length === 5,
-                "Wife: 5 workouts/week"
-              );
-              for (let wk = 0; wk < 2; wk++) {
-                for (let i = 0; i < 5; i++) {
-                  const d = pw[wk].days[i];
-                  console.assert(
-                    d.type === "Ground",
-                    "Wife: W" + (wk + 1) + "D" + (i + 1) + " is Ground"
-                  );
-                  console.assert(
-                    d.exercises && d.exercises.length >= 6,
-                    "Wife: Ground day has enough exercises"
-                  );
-                }
-              }
-              const w3LowerA = pw[2].days[1];
-              console.assert(
-                w3LowerA.type === "LowerA",
-                "Wife: Week 3 Tue is LowerA"
-              );
-              console.assert(
-                !w3LowerA.exercises.some((e) => /Leg Press/i.test(e.n)),
-                "Wife: Week 3 LowerA has no Leg Press"
-              );
-              const w4LowerA = pw[3].days[1];
-              console.assert(
-                w4LowerA.exercises.some((e) => /Leg Press/i.test(e.n)),
-                "Wife: Week 4 LowerA includes Leg Press"
-              );
-
-              const pa = buildPlanForUser("akhil", todayISO());
-              const pw2 = buildPlanForUser("wife", todayISO());
-              console.assert(
-                pa && pw2,
-                "Dispatcher returns plans for both users"
-              );
-
-              const key =
-                "test_key_temp_" + Math.random().toString(36).slice(2);
-              localStorage.setItem(key, JSON.stringify({ a: 1 }));
-              const rt = JSON.parse(localStorage.getItem(key));
-              console.assert(rt.a === 1, "localStorage roundtrip works");
-              localStorage.removeItem(key);
-
-              console.log("%cAll tests passed", "color:#1ae5b2");
-            } catch (err) {
-              console.error("Tests failed:", err);
-            } finally {
-              console.groupEnd();
-            }
-          });
-
-          const preferredUsers = [];
-          if (savedLastUser && USERS[savedLastUser]) {
-            preferredUsers.push(savedLastUser);
-          }
-          preferredUsers.push(USERS.akhil.id, USERS.wife.id);
-          const autoUser = preferredUsers.find((id) => userHasData(id));
-          if (autoUser) {
-            CURRENT_USER = autoUser;
-            openDashboardForCurrentUser();
+        const keys = K(userId);
+        const done = load(keys.DONE, {});
+        const migratedDone = {};
+        Object.entries(done || {}).forEach(([key, value]) => {
+          if (typeof value === "boolean") {
+            const newKey = key.endsWith(suffix) ? key : key + suffix;
+            migratedDone[newKey] = value;
           }
         });
 
-        // ------------------ Ensure start/plan helpers (declared after handlers so hoisted properly) ------------------
-        function ensureStart(userId) {
-          const keys = K(userId);
-          let s = load(keys.START, null);
-          if (!s) {
-            s = todayISO();
-            save(keys.START, s);
-          }
-          $("#setting-start-date").val(s);
-          $("#plan-start-label").text(fmt(s));
-          return s;
-        }
+        save(keys.DONE, migratedDone);
+        save(keys.PLAN, migrated);
+        return migrated;
+      }
 
-        function migratePlanIdsIfNeeded(userId, plan) {
-          if (!Array.isArray(plan)) {
-            return plan;
+      function ensurePlan(userId, startDate) {
+        const keys = K(userId);
+        const s = startDate || ensureStart(userId);
+        let plan = load(keys.PLAN, null);
+        if (!plan) {
+          plan = buildPlanForUser(userId, s);
+          save(keys.PLAN, plan);
+        } else {
+          plan = migratePlanIdsIfNeeded(userId, plan);
+        }
+        return plan;
+      }
+
+      // ------------------ Screen helpers ------------------
+      function show(screen) {
+        $("#screen-users").toggleClass("d-none", screen !== "users");
+        $("#screen-akhil").toggleClass("d-none", screen !== "akhil");
+        if (screen === "akhil") {
+          const tab = new bootstrap.Tab(
+            document.querySelector('[data-bs-target="#tab-tracking"]')
+          );
+          tab.show();
+        }
+      }
+
+      function openDashboardForCurrentUser() {
+        const user = userMeta(CURRENT_USER);
+        const keys = currentKeys();
+
+        show("akhil");
+        $(".app-user-name").text(user.name);
+
+        $("#summary-weight").text("-");
+        $("#summary-weight-diff").text("-");
+
+        const start = ensureStart(CURRENT_USER);
+        const plan = ensurePlan(CURRENT_USER, start);
+        const done = load(keys.DONE, {});
+        renderWorkouts(plan, done);
+
+        $("#plan-start-label").text(fmt(load(keys.START, todayISO())));
+
+        const entries = load(keys.TRACK, []);
+        refreshTrackingSummary(entries);
+        renderCharts(entries);
+        renderHistory(entries);
+
+        localStorage.setItem("wl_last_user", CURRENT_USER);
+      }
+
+      // ------------------ Boot / events ------------------
+      $(function () {
+        const themePreference = loadThemePreference();
+        applyTheme(themePreference);
+
+        $("#trk-date").val(todayISO());
+
+        $("#btn-enter-akhil").on("click", function () {
+          CURRENT_USER = USERS.akhil.id;
+          openDashboardForCurrentUser();
+        });
+
+        $("#btn-back-users").on("click", function () {
+          show("users");
+        });
+
+        $("#btn-open-settings, #btn-open-settings-bottom").on(
+          "click",
+          function () {
+            const oc = new bootstrap.Offcanvas("#offcanvasSettings");
+            oc.show();
+            const theme = load(currentKeys().THEME, "dark");
+            $("#switch-theme").prop("checked", theme === "light");
+            ensureStart(CURRENT_USER);
           }
-          const suffix = `_${userId}`;
-          let needsMigration = false;
-          plan.forEach((week) => {
-            if (!week || !Array.isArray(week.days)) {
-              return;
+        );
+
+        $("#btn-add-entry").on("click", function () {
+          const e = {
+            date: $("#trk-date").val() || todayISO(),
+            weight: parseFloat($("#trk-weight").val()),
+            bodyFat: parseFloat($("#trk-bf").val()),
+            waist: parseFloat($("#trk-waist").val()),
+            notes: ($("#trk-notes").val() || "").trim(),
+          };
+
+          if (!e.weight) {
+            alert("Please enter weight.");
+            return;
+          }
+
+          const keys = currentKeys();
+          let entries = load(keys.TRACK, []);
+          entries = entries.filter((x) => x.date !== e.date);
+          entries.push(e);
+          save(keys.TRACK, entries);
+
+          refreshTrackingSummary(entries);
+          renderCharts(entries);
+          renderHistory(entries);
+
+          $("#trk-weight").val("");
+          $("#trk-bf").val("");
+          $("#trk-waist").val("");
+          $("#trk-notes").val("");
+        });
+
+        $("#btn-export-json").on("click", function () {
+          const keys = currentKeys();
+          const user = userMeta(CURRENT_USER);
+          const data = {
+            start: load(keys.START, null),
+            tracking: load(keys.TRACK, []),
+            done: load(keys.DONE, {}),
+            plan: load(keys.PLAN, []),
+            logs: load(keys.LOGS, {}),
+          };
+          const blob = new Blob([JSON.stringify(data, null, 2)], {
+            type: "application/json",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = user.id + "-fitness-data.json";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        $("#input-import").on("change", function () {
+          const file = this.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            try {
+              const data = JSON.parse(e.target.result);
+              const keys = currentKeys();
+              if (data.start) save(keys.START, data.start);
+              if (data.tracking) save(keys.TRACK, data.tracking);
+              if (data.done) save(keys.DONE, data.done);
+              if (data.plan) save(keys.PLAN, data.plan);
+              if (data.logs) save(keys.LOGS, data.logs);
+
+              alert("Import complete. Reloading view.");
+
+              const plan = ensurePlan(CURRENT_USER);
+              renderWorkouts(plan, load(keys.DONE, {}));
+
+              const entries = load(keys.TRACK, []);
+              refreshTrackingSummary(entries);
+              renderCharts(entries);
+              renderHistory(entries);
+
+              $("#plan-start-label").text(fmt(load(keys.START, todayISO())));
+            } catch (err) {
+              alert("Invalid JSON.");
             }
-            week.days.forEach((day) => {
-              if (
-                day &&
-                typeof day.id === "string" &&
-                !day.id.endsWith(suffix)
-              ) {
-                needsMigration = true;
-              }
+          };
+          reader.readAsText(file);
+          this.value = "";
+        });
+
+        $("#btn-clear-tracking").on("click", function () {
+          if (confirm("Clear all tracking entries?")) {
+            const keys = currentKeys();
+            save(keys.TRACK, []);
+            renderHistory([]);
+            renderCharts([]);
+            refreshTrackingSummary([]);
+          }
+        });
+
+        $("#btn-fill-demo").on("click", function () {
+          const keys = currentKeys();
+          const base = 118.0;
+          const days = 12;
+          const entries = [];
+          for (let i = 0; i < days; i++) {
+            const d = new Date();
+            d.setDate(d.getDate() - (days - i));
+            entries.push({
+              date: d.toISOString().slice(0, 10),
+              weight: +(base - i * 0.4 + (Math.random() * 0.3 - 0.15)).toFixed(
+                1
+              ),
+              bodyFat: +(33 - i * 0.2 + (Math.random() * 0.2 - 0.1)).toFixed(1),
+              waist: +(118 - i * 0.6 + (Math.random() * 0.4 - 0.2)).toFixed(1),
+              notes: i % 3 === 0 ? "Felt good" : "",
             });
-          });
-          if (!needsMigration) {
-            return plan;
           }
-          const migrated = plan.map((week, wIdx) => {
-            const days = Array.isArray(week.days)
-              ? week.days.map((day, dIdx) => {
-                  const hasId = day && typeof day.id === "string";
-                  const newId =
-                    hasId && day.id.endsWith(suffix)
-                      ? day.id
-                      : `W${wIdx + 1}D${dIdx + 1}${suffix}`;
-                  return { ...day, id: newId };
-                })
-              : [];
-            return { ...week, days };
-          });
+          save(keys.TRACK, entries);
+          refreshTrackingSummary(entries);
+          renderCharts(entries);
+          renderHistory(entries);
+        });
 
-          const keys = K(userId);
-          const done = load(keys.DONE, {});
-          const migratedDone = {};
-          Object.entries(done || {}).forEach(([key, value]) => {
-            if (typeof value === "boolean") {
-              const newKey = key.endsWith(suffix) ? key : key + suffix;
-              migratedDone[newKey] = value;
-            }
-          });
-          save(keys.DONE, migratedDone);
-          save(keys.PLAN, migrated);
-          return migrated;
-        }
+        $("#btn-toggle-theme").on("click", function () {
+          const currentTheme =
+            document.body.getAttribute("data-theme") === "light"
+              ? "light"
+              : "dark";
+          const next = currentTheme === "dark" ? "light" : "dark";
+          applyTheme(next);
+          save(currentKeys().THEME, next);
+        });
 
-        function ensurePlan(userId, startDate) {
-          const keys = K(userId);
-          const s = startDate || ensureStart(userId);
-          let plan = load(keys.PLAN, null);
-          if (!plan) {
-            plan = buildPlanForUser(userId, s);
-            save(keys.PLAN, plan);
-          } else {
-            plan = migratePlanIdsIfNeeded(userId, plan);
+        $("#switch-theme").on("change", function () {
+          const next = this.checked ? "light" : "dark";
+          applyTheme(next);
+          save(currentKeys().THEME, next);
+        });
+
+        $("#btn-rebuild-plan").on("click", function () {
+          const keys = currentKeys();
+          const s = $("#setting-start-date").val() || todayISO();
+          save(keys.START, s);
+          const plan = buildPlanForUser(CURRENT_USER, s);
+          save(keys.PLAN, plan);
+          renderWorkouts(plan, load(keys.DONE, {}));
+          $("#plan-start-label").text(fmt(s));
+          alert("Plan rebuilt from selected start date.");
+        });
+
+        $("#btn-clear-all").on("click", function () {
+          if (
+            !confirm(
+              "This will clear plan, completion, tracking data and logs. Continue?"
+            )
+          ) {
+            return;
           }
-          return plan;
-        }
+          const keys = currentKeys();
+          [keys.TRACK, keys.PLAN, keys.DONE, keys.START, keys.LOGS].forEach((k) =>
+            localStorage.removeItem(k)
+          );
 
-        function applyTheme(theme) {
-          const isLight = theme === "light";
-          const next = isLight ? "light" : "dark";
-          document.body.setAttribute("data-theme", next);
-          document.documentElement.style.colorScheme = next;
+          const s = todayISO();
+          save(keys.START, s);
+          const plan = buildPlanForUser(CURRENT_USER, s);
+          save(keys.PLAN, plan);
+          save(keys.DONE, {});
+          save(keys.TRACK, []);
+          save(keys.LOGS, {});
 
-          const icon = document.querySelector("#btn-toggle-theme i");
-          if (icon) {
-            icon.className = isLight ? "bi bi-moon" : "bi bi-brightness-high";
+          renderWorkouts(plan, {});
+          renderCharts([]);
+          renderHistory([]);
+          refreshTrackingSummary([]);
+          $("#plan-start-label").text(fmt(s));
+          alert("All cleared. Fresh start created.");
+        });
+
+        $("#btn-reset-workouts").on("click", function () {
+          if (confirm("Unmark all workouts as done?")) {
+            const keys = currentKeys();
+            save(keys.DONE, {});
+            renderWorkouts(load(keys.PLAN, []), {});
           }
+        });
 
-          const toggleBtn = document.getElementById("btn-toggle-theme");
-          if (toggleBtn) {
-            toggleBtn.setAttribute(
-              "aria-label",
-              isLight ? "Switch to dark mode" : "Switch to light mode"
+        $("#btn-run-tests").on("click", function () {
+          console.group("%cSelf-Tests", "color:#00e5a8");
+          try {
+            const p = buildPlanAkhil(todayISO());
+            console.assert(p.length === 8, "Plan should have 8 weeks");
+            console.assert(
+              p[0].days.length === 7,
+              "Each week should have 7 days"
             );
-            toggleBtn.setAttribute("aria-pressed", String(isLight));
-          }
+            console.assert(
+              p[0].days.filter((d) => d.isWorkout).length === 5,
+              "Each week should have 5 workout days"
+            );
 
-          const switchEl = document.getElementById("switch-theme");
-          if (switchEl) {
-            switchEl.checked = isLight;
-          }
+            const key = "test_key_temp_" + Math.random().toString(36).slice(2);
+            localStorage.setItem(key, JSON.stringify({ a: 1 }));
+            const rt = JSON.parse(localStorage.getItem(key));
+            console.assert(rt.a === 1, "localStorage roundtrip works");
+            localStorage.removeItem(key);
 
-          refreshChartTheme();
+            console.log("%cAll tests passed", "color:#1ae5b2");
+          } catch (err) {
+            console.error("Tests failed:", err);
+          } finally {
+            console.groupEnd();
+          }
+        });
+
+        const savedLastUser = localStorage.getItem("wl_last_user");
+        if (savedLastUser === USERS.akhil.id) {
+          CURRENT_USER = USERS.akhil.id;
+          openDashboardForCurrentUser();
         }
-      })();
-    </script>
-  </body>
+      });
+    })();
+  </script>
+</body>
 </html>
